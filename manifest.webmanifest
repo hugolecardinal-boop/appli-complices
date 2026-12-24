@@ -1,0 +1,17 @@
+{
+  "name": "Les Complices",
+  "short_name": "Complices",
+  "description": "L'appli de l'équipe des Complices : ménage, groupes, il manque, boîte à idées.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFCF3",
+  "theme_color": "#F8EFDD",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
