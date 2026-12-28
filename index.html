@@ -322,7 +322,7 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
   <div id="onglet-devis" hidden>
     <div class="devis">
       <h2>Envoyer l'outil de devis</h2>
-      <p class="note">Un client veut un devis pour un groupe ? Tape son téléphone <b>et</b> son mail, puis « Envoyer le devis » : le mail part tout seul depuis le compte des Complices, puis WhatsApp s'ouvre déjà rempli.</p>
+      <p class="note">Un client veut un devis pour un groupe ? Tape son téléphone <b>et</b> son mail, puis « Envoyer le devis » : le mail part tout seul depuis le compte des Complices, et Hugo est prévenu.</p>
       <div class="champs">
         <input id="d-tel" type="tel" inputmode="tel" autocomplete="off" maxlength="25" placeholder="Téléphone du client (ex. : 06 12 34 56 78)" aria-label="Téléphone du client">
         <input id="d-mail" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="Mail du client" aria-label="Mail du client">
@@ -333,14 +333,10 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
       <p class="err" id="d-err" role="status"></p>
       <div class="suite" id="d-suite" hidden>
         <p id="d-etat" role="status"></p>
-        <p><b>Il reste à appuyer sur Envoyer dans WhatsApp.</b></p>
         <div class="boutons">
-          <a id="d-wa" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
-          <a id="d-sms" class="doux" href="#">Pas de WhatsApp ? SMS</a>
           <button type="button" class="doux" id="d-nouveau">Nouveau client</button>
         </div>
       </div>
-      <p class="apercu" id="d-texte"></p>
       <div id="d-recues" hidden>
         <h3><b id="d-nb">0</b>demande(s) de devis à traiter</h3>
         <p class="note">Les demandes envoyées depuis l'outil de devis arrivent ici (et dans le tableau privé « Boîte à idées Les Complices (privé) », onglet « Demandes de devis »).</p>
@@ -835,8 +831,6 @@ $('r-cartes').addEventListener('click', async e => {
 /* ---------- Devis ---------- */
 const LIEN_DEVIS = 'https://hugolecardinal-boop.github.io/appli-complices/devis/';
 const DEVIS_POUR_EQUIPE = true; // false : l'onglet Devis n'apparaît qu'avec le code gérant
-const TEXTE_DEVIS = 'Bonjour, voici l\'outil de devis des Complices pour votre groupe : choisissez le nombre de personnes et votre formule, puis envoyez-nous votre demande en un clic.\n'
-  + LIEN_DEVIS + '\nNous revenons vers vous très vite. À bientôt aux Complices !';
 let devis = [], envois = [];
 const telInter = t => { let n = String(t).replace(/[^\d+]/g, ''); if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (n.startsWith('0')) n = '33' + n.slice(1); return n; };
 const MAIL_OK = /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]{2,}$/;
@@ -845,7 +839,6 @@ function liensDevis() {
   $('d-envoi').setAttribute('aria-disabled', String(!devisPret()));
   $('d-err').textContent = '';
 }
-$('d-texte').textContent = TEXTE_DEVIS;
 ['d-tel', 'd-mail'].forEach(i => $(i).addEventListener('input', liensDevis));
 $('d-envoi').addEventListener('click', async () => {
   if (!devisPret()) {
@@ -853,21 +846,18 @@ $('d-envoi').addEventListener('click', async () => {
     return;
   }
   if ($('d-envoi').disabled) return;
-  const tel = $('d-tel').value.trim(), mail = $('d-mail').value.trim(), m = encodeURIComponent(TEXTE_DEVIS);
+  const tel = $('d-tel').value.trim(), mail = $('d-mail').value.trim();
   $('d-envoi').disabled = true; $('d-envoi').textContent = 'Envoi du mail…'; $('d-err').textContent = '';
   let etat;
   try { await brut('envoyerDevis', [tel, mail]); etat = '✓ Mail envoyé à ' + mail + '.'; }
   catch (e) {
     if (/ACCES:/.test(e?.message || '')) { demanderCode(e.message); return; }
-    etat = '✗ Le mail n\'est pas parti' + (e?.message ? ' (' + e.message.replace(/^Error:\s*/, '').replace(/\.$/, '') + ')' : '') + '. Envoie-le par WhatsApp quand même.';
+    etat = '✗ Le mail n\'est pas parti' + (e?.message ? ' (' + e.message.replace(/^Error:\s*/, '').replace(/\.$/, '') + ')' : '') + '. Réessaie, ou préviens Hugo.';
   }
   finally { $('d-envoi').disabled = false; $('d-envoi').textContent = 'Envoyer le devis'; }
   $('d-etat').textContent = etat; $('d-etat').style.color = etat.startsWith('✓') ? 'var(--bleu)' : 'var(--rouge)';
-  $('d-wa').href = 'https://wa.me/' + telInter(tel) + '?text=' + m;
-  $('d-sms').href = 'sms:+' + telInter(tel) + '?&body=' + m;
   $('d-suite').hidden = false;
-  try { window.open($('d-wa').href, '_blank', 'noopener'); } catch (e) {}
-  $('d-wa').focus();
+  $('d-nouveau').focus();
   if (niveau === 'gerant') chargerEnvois();
 });
 $('d-nouveau').addEventListener('click', () => { $('d-tel').value = ''; $('d-mail').value = ''; $('d-suite').hidden = true; liensDevis(); $('d-tel').focus(); });
