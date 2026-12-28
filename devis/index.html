@@ -205,7 +205,7 @@ function draw(){
  $('pp').textContent=$('dp').textContent='soit '+eur(Math.round(c.t/S.n*100)/100)+' par personne';
  liens();
 }
-function manque(){const m=[];if(!calc().t)m.push('votre panier');reste().forEach(x=>m.push(dit(x)));if(!$('prenom').value.trim())m.push('votre prénom');if($('tel').value.replace(/\D/g,'').length<9)m.push('un téléphone valable');if(!/^\S+@\S+\.\S{2,}$/.test($('mail').value.trim()))m.push('un mail valable');if(!$('date').value)m.push('la date');return m}
+function manque(){const m=[];if(!calc().t)m.push('votre panier');reste().forEach(x=>m.push(dit(x)));if(!$('prenom').value.trim())m.push('votre prénom');if($('tel').value.replace(/\D/g,'').length<9)m.push('un téléphone valable');if(!/^\S+@\S+\.\S{2,}$/.test($('mail').value.trim()))m.push('un mail valable');if(!$('date').value)m.push('la date');else if($('date').value<$('date').min)m.push('une date à venir');return m}
 function liens(){const ok=!manque().length,t=encodeURIComponent(texte());
  $('wa').href=ok?`https://wa.me/${WA}?text=${t}`:'#infos';$('ml').href=ok?`mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis, groupe de '+S.n)}&body=${t}`:'#infos';if(ok)$('err').textContent=$('err2').textContent=''}
 function garde(){self.claude?.hot?.snapshot(()=>({S,c:Object.fromEntries(CH.map(i=>[i,$(i).value]))}))}
