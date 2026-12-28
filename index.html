@@ -333,6 +333,7 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
       <p class="err" id="d-err" role="status"></p>
       <div class="suite" id="d-suite" hidden>
         <p id="d-etat" role="status"></p>
+        <p id="d-spam" hidden>Dites au client de regarder aussi dans ses spams.</p>
         <div class="boutons">
           <button type="button" class="doux" id="d-nouveau">Nouveau client</button>
         </div>
@@ -863,6 +864,7 @@ $('d-envoi').addEventListener('click', async () => {
   }
   finally { $('d-envoi').disabled = false; $('d-envoi').textContent = 'Envoyer le devis'; }
   $('d-etat').textContent = etat; $('d-etat').style.color = etat.startsWith('✓') ? 'var(--bleu)' : 'var(--rouge)';
+  $('d-spam').hidden = !(mail && etat.startsWith('✓'));
   $('d-suite').hidden = false;
   $('d-nouveau').focus();
   if (niveau === 'gerant') chargerEnvois();
