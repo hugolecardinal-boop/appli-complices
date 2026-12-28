@@ -322,7 +322,7 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
   <div id="onglet-devis" hidden>
     <div class="devis">
       <h2>Envoyer l'outil de devis</h2>
-      <p class="note">Un client veut un devis pour un groupe ? Tape son téléphone <b>et</b> son mail, puis « Envoyer le devis » : le mail part tout seul depuis le compte des Complices, et Hugo est prévenu.</p>
+      <p class="note">Un client veut un devis pour un groupe ? Tape son téléphone, son mail, ou les deux, puis « Envoyer le devis » : le lien part par mail et par texto, et Hugo est prévenu.</p>
       <div class="champs">
         <input id="d-tel" type="tel" inputmode="tel" autocomplete="off" maxlength="25" placeholder="Téléphone du client (ex. : 06 12 34 56 78)" aria-label="Téléphone du client">
         <input id="d-mail" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="Mail du client" aria-label="Mail du client">
@@ -834,7 +834,14 @@ const DEVIS_POUR_EQUIPE = true; // false : l'onglet Devis n'apparaît qu'avec le
 let devis = [], envois = [];
 const telInter = t => { let n = String(t).replace(/[^\d+]/g, ''); if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (n.startsWith('0')) n = '33' + n.slice(1); return n; };
 const MAIL_OK = /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]{2,}$/;
-const devisPret = () => telInter($('d-tel').value).length >= 9 && MAIL_OK.test($('d-mail').value.trim());
+const devisManque = () => {
+  const t = $('d-tel').value.trim(), m = $('d-mail').value.trim();
+  if (!t && !m) return 'Il faut un téléphone ou un mail.';
+  if (t && telInter(t).length < 9) return 'Le téléphone n\'est pas valable.';
+  if (m && !MAIL_OK.test(m)) return 'Le mail n\'est pas valable.';
+  return '';
+};
+const devisPret = () => !devisManque();
 function liensDevis() {
   $('d-envoi').setAttribute('aria-disabled', String(!devisPret()));
   $('d-err').textContent = '';
@@ -842,17 +849,17 @@ function liensDevis() {
 ['d-tel', 'd-mail'].forEach(i => $(i).addEventListener('input', liensDevis));
 $('d-envoi').addEventListener('click', async () => {
   if (!devisPret()) {
-    $('d-err').textContent = telInter($('d-tel').value).length < 9 ? 'Il manque un téléphone valable.' : 'Il manque un mail valable.';
+    $('d-err').textContent = devisManque();
     return;
   }
   if ($('d-envoi').disabled) return;
   const tel = $('d-tel').value.trim(), mail = $('d-mail').value.trim();
   $('d-envoi').disabled = true; $('d-envoi').textContent = 'Envoi du mail…'; $('d-err').textContent = '';
   let etat;
-  try { await brut('envoyerDevis', [tel, mail]); etat = '✓ Mail envoyé à ' + mail + '.'; }
+  try { await brut('envoyerDevis', [tel, mail]); etat = '✓ ' + [mail && 'Mail envoyé à ' + mail, tel && 'Texto en route vers ' + tel + ' (dans les 10 minutes)'].filter(Boolean).join('. ') + '.'; }
   catch (e) {
     if (/ACCES:/.test(e?.message || '')) { demanderCode(e.message); return; }
-    etat = '✗ Le mail n\'est pas parti' + (e?.message ? ' (' + e.message.replace(/^Error:\s*/, '').replace(/\.$/, '') + ')' : '') + '. Réessaie, ou préviens Hugo.';
+    etat = '✗ Rien n\'est parti' + (e?.message ? ' (' + e.message.replace(/^Error:\s*/, '').replace(/\.$/, '') + ')' : '') + '. Réessaie, ou préviens Hugo.';
   }
   finally { $('d-envoi').disabled = false; $('d-envoi').textContent = 'Envoyer le devis'; }
   $('d-etat').textContent = etat; $('d-etat').style.color = etat.startsWith('✓') ? 'var(--bleu)' : 'var(--rouge)';
@@ -862,7 +869,7 @@ $('d-envoi').addEventListener('click', async () => {
 });
 $('d-nouveau').addEventListener('click', () => { $('d-tel').value = ''; $('d-mail').value = ''; $('d-suite').hidden = true; liensDevis(); $('d-tel').focus(); });
 function dessinerEnvois() {
-  $('d-envois').innerHTML = envois.length ? envois.slice(0, 30).map(x => `<li>${esc(x.le.slice(8, 10) + '/' + x.le.slice(5, 7) + ' à ' + x.le.slice(11))} · <a href="tel:+${esc(telInter(x.tel))}">${esc(x.tel)}</a> · <a href="mailto:${esc(x.mail)}">${esc(x.mail)}</a>${x.parti ? '' : ' · <b>mail pas parti</b>'}</li>`).join('') : '<li class="vide">Aucun envoi pour l\'instant.</li>';
+  $('d-envois').innerHTML = envois.length ? envois.slice(0, 30).map(x => `<li>${esc(x.le.slice(8, 10) + '/' + x.le.slice(5, 7) + ' à ' + x.le.slice(11))} · ${[x.tel && `<a href="tel:+${esc(telInter(x.tel))}">${esc(x.tel)}</a>`, x.mail && `<a href="mailto:${esc(x.mail)}">${esc(x.mail)}</a>`].filter(Boolean).join(' · ')}${x.parti ? '' : ' · <b>mail pas parti</b>'}</li>`).join('') : '<li class="vide">Aucun envoi pour l\'instant.</li>';
 }
 async function chargerEnvois() {
   try { envois = await appel('listeEnvois'); dessinerEnvois(); } catch (e) { console.error(e); }
