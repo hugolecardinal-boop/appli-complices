@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Devis de groupe Les Complices</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFCF3;--beige:#F8EFDD;--ink:#3D3D3D;--or:#C85A32;--line:#E6D9BF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,Arial,sans-serif;overflow-x:clip;padding-bottom:84px}
+.w{max-width:1160px;margin:auto;padding-inline:18px}
+header{background:var(--beige);border-bottom:4px solid var(--or)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:84px;filter:grayscale(1) contrast(1.6) brightness(1.2);mix-blend-mode:multiply;margin-left:-20px}
+header p{margin:0;border-left:3px solid var(--or);padding-left:12px;font-size:14px;line-height:1.35}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--beige)}
+.hero div{padding:44px 40px 44px max(18px,calc((100vw - 1124px)/2));align-self:center}
+.hero img{width:100%;height:100%;max-height:400px;object-fit:cover;display:block}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px;font-weight:800}
+.hero p{margin:0;font-size:17px;max-width:44ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:44px;align-items:start;padding-block:36px}
+section{margin-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #36668A;outline-offset:2px}
+.nb{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nb input[type=range]{flex:1 1 200px;accent-color:var(--or);height:44px}
+.nb output{font-size:34px;font-weight:800;min-width:2.2em;text-align:center}
+.rd{width:44px;height:44px;border-radius:50%;border:2px solid var(--or);background:var(--bg);font-size:22px;font-weight:700;line-height:1;flex:none}
+.rd:disabled{opacity:.3;cursor:default}
+.fo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fo button{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px}
+.fo button[aria-pressed=true]{border-color:var(--or);background:var(--beige)}
+.fo b{display:block;font-size:18px}.fo strong{display:block;font-size:26px;color:var(--or);line-height:1.3}
+.fo span{display:block;font-size:14.5px}
+.fo button{display:flex;flex-direction:column;justify-content:flex-start}.fo [data-f=libre]{grid-column:1/-1}
+.mo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.mo button{border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;text-align:left}.mo button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--bg);font-weight:700}
+.mo b{display:block;font-size:19px}.mo span{font-size:15px}
+.et{border-top:1px solid var(--line);padding:12px 0}h3{display:flex;justify-content:space-between;gap:10px;font-size:18px;margin:0 0 4px}h3 i{font-style:normal;font-size:15px;color:var(--or)}h3 .ok{color:var(--ink)}
+#op{grid-template-columns:minmax(0,1fr)}.fo .pt{padding-left:16px;position:relative;margin-top:7px}.fo .pt::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--or)}
+.fo .ch{margin-top:auto;padding-top:10px;font-weight:700;text-decoration:underline}.it small{display:block;font-size:14px;line-height:1.35}
+.tip{background:var(--beige);border-radius:12px;padding:14px 16px;margin:14px 0 0}
+.tip>button{background:none;border:0;padding:10px 0 0;color:var(--ink);font-weight:700;text-decoration:underline;display:block;min-height:44px}
+.vin{margin:22px 0 0}.tr{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}.tip #verre{width:100%;border:2px solid var(--or);border-radius:12px;background:var(--or);color:var(--bg);font-size:18px;font-weight:800;text-decoration:none;padding:10px;margin:0 0 8px}.tip #verre[aria-pressed=true]{background:none;color:var(--ink)}[hidden]{display:none!important}.pas{display:flex;align-items:center;gap:12px;margin:12px 0 4px}.pas b{font-size:20px;min-width:74px;text-align:center}.tip .it{border-top:1px solid var(--line)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:18px;padding:14px 0;cursor:pointer}
+summary i{font-style:normal;color:var(--or)}
+.it{display:flex;align-items:center;gap:10px;padding:7px 0}
+.it>span{flex:1}.it em{font-style:normal;font-weight:700;white-space:nowrap}
+.q{display:flex;align-items:center;gap:4px;flex:none}.q b{width:28px;text-align:center}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{font-weight:700;font-size:15px}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 12px;font-size:16px;font-weight:400;background:#fff;border:1.5px solid #B9AB8E;border-radius:10px}
+.f .l{grid-column:1/-1}
+aside{position:sticky;top:16px;background:var(--beige);border-radius:16px;padding:22px}
+#zero{display:block;margin:0 0 6px auto;padding:8px 0;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}aside ul{list-style:none;margin:0 0 12px;padding:0}
+aside li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+aside li span:last-child{white-space:nowrap;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-left:4px solid var(--or);padding-left:12px;margin:16px 0 0;font-weight:700}
+.tot strong{font-size:32px;color:var(--or);line-height:1}
+.pp{margin:4px 0 16px 16px;font-size:15px}
+.bar{height:10px;border-radius:9px;background:var(--bg);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);text-align:right;font-size:13.5px;margin-bottom:16px}
+.steps b{display:block}
+.go{display:block;width:100%;text-align:center;text-decoration:none;border:2px solid var(--or);border-radius:12px;padding:12px;font-size:19px;font-weight:800;background:var(--or);color:var(--bg);margin-top:10px}
+.go.s{background:none;color:var(--ink);font-size:16px}
+.err{color:#9B2C12;font-weight:700;margin:10px 0 0}
+.sm{font-size:14px;margin:12px 0 0}
+#dock{display:none}
+footer{background:var(--beige);padding:24px 0;font-size:14px}footer p{margin:0 0 6px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static}
+.hero{grid-template-columns:minmax(0,1fr)}.hero div{padding:28px 18px}.hero img{max-height:230px}
+#dock{display:flex;position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding:10px 18px;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+#dock strong{font-size:22px;display:block;line-height:1.1}#dock span{font-size:14px}
+#dock a{background:var(--or);color:var(--bg);font-weight:800;font-size:19px;text-decoration:none;border-radius:10px;padding:9px 16px}}
+@media(max-width:520px){.tr{grid-template-columns:minmax(0,1fr)}header img{height:66px}header p{font-size:13px}.fo button{padding:12px}.f{grid-template-columns:minmax(0,1fr)}.fo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><img src="logo.png" alt="Bistro Les Complices, Paris 10"><p><b>Bistro, Paris 10</b><br>22 avenue Claude Vellefaux</p></div></header>
+<div class="hero"><div><h1>Composez votre soirée de groupe</h1><p>Choisissez une formule ou remplissez votre panier. Le prix s'affiche au fur et à mesure, puis vous nous envoyez votre demande. La privatisation est offerte, sans caution.</p></div><img src="photo.jpg" alt="Table dressée avec une pizza, des planches, des frites et du vin"></div>
+<main class="w"><div>
+<section><button id="zero">Recommencer mon devis</button><h2>Vous serez combien ?</h2><div class="nb"><button class="rd" id="moins" aria-label="Une personne de moins">−</button><output id="nout" for="n">20</output><button class="rd" id="plus" aria-label="Une personne de plus">+</button><input type="range" id="n" min="10" max="50" value="20" aria-label="Nombre de personnes"></div><p class="sm">Un nombre approximatif suffit. Plus de 50 ? Appelez-nous au 06 52 46 68 74.</p></section>
+<section><h2>Quelle soirée voulez-vous ?</h2><div class="mo"><button data-m="partage" aria-pressed="true"><b>À partager</b><span>Pizzas et planches, ambiance apéro</span></button><button data-m="assis" aria-pressed="false"><b>Repas assis</b><span>Menu servi à table</span></button></div><div class="fo" id="fo"></div><div class="tip" id="tip"></div></section>
+<section><h2>Les boissons</h2><p id="bi" style="margin:0 0 14px"></p><div class="mo tr" id="bo">
+<button data-b="tickets"><b>Des tickets</b><span>1, 2 ou 3 boissons par personne</span></button>
+<button data-b="forfait"><b>Un forfait</b><span>Vous fixez un montant pour tout le groupe</span></button>
+<button data-b="non"><b id="bn"></b><span id="bs"></span></button></div>
+<div class="tip" id="bd"></div><h3 class="vin">Du vin pour la table ?</h3><p class="sm" style="margin:0 0 6px">Comptez environ 6 verres par bouteille.</p><div id="vins"></div></section>
+<section id="menu" hidden><h2>Composez le menu du groupe</h2><p style="margin:0 0 6px"><b id="mi"></b> Indiquez combien de personnes prennent chaque plat. La cuisine prépare exactement ce que vous avez choisi.</p><div id="me"></div><p class="sm">Vous pouvez modifier votre menu jusqu'à 5 jours avant la soirée. Ensuite, la cuisine passe les commandes.</p><button class="go s" id="egal">Répartir à parts égales</button><p class="err" id="err3" role="status"></p></section>
+<section><h2 id="ht"></h2><div id="cat"></div><p class="sm">Vous pouvez apporter votre gâteau, nous le gardons au frais.</p></section>
+<section><h2>Les petits plus</h2><div class="fo" id="op"></div></section>
+<section id="infos"><h2>Votre soirée</h2><p class="err" id="err2" role="status" style="margin:0 0 12px"></p><div class="f">
+<label>Prénom<input id="prenom" autocomplete="given-name"></label>
+<label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
+<label>Mail<input id="mail" type="email" autocomplete="email"></label>
+<label>Date<input id="date" type="date"></label>
+<label>Heure d'arrivée<input id="heure" type="time" value="19:00"></label>
+<label class="l">Occasion<select id="occ"><option>Anniversaire</option><option>Pot de départ</option><option>Afterwork</option><option>Repas d'équipe</option><option>Autre</option></select></label>
+<label class="l">Une question, une allergie, une envie ?<textarea id="msg" rows="3"></textarea></label></div></section>
+</div>
+<aside id="devis"><h2>Votre devis</h2><ul id="li"></ul>
+<div id="cadeaux" hidden><div id="cad"></div><div class="bar"><i id="jauge"></i></div><div class="steps" id="steps"></div></div>
+<div class="tot"><span>Total TTC</span><strong id="tot"></strong></div><p class="pp" id="pp"></p>
+<a class="go" id="wa" href="#infos" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+<a class="go s" id="ml" href="#infos">Envoyer par mail</a>
+<button class="go s" id="cp">Copier mon devis</button>
+<p class="sm">En appuyant sur WhatsApp ou Mail, vous nous transmettez votre demande et vos coordonnées, uniquement pour préparer votre devis.</p>
+<p class="err" id="err" role="status"></p>
+<p class="sm"><b>Les commandes en plus sont payées au fur et à mesure pendant la soirée.</b></p><p class="sm">Votre message s'ouvre déjà rempli, il ne reste qu'à l'envoyer. Ce n'est pas encore une réservation : nous vérifions que la salle est libre, puis nous en discutons avec vous.</p></aside>
+</main>
+<div id="dock"><div><strong id="dt"></strong><span id="dp"></span></div><a href="#devis">Mon devis</a></div>
+<footer><div class="w"><p><b>Les Complices</b>, 22 avenue Claude Vellefaux, 75010 Paris. 06 52 46 68 74, lescomplicesparis@gmail.com</p><p>Prix TTC. Les commandes en plus sont payées au fur et à mesure, au prix de la carte. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p><p>Version d'essai : certains prix sont encore à confirmer.</p></div></footer>
+<script>{
+const TICKET=6;
+const COCKTAILS='Hibiscus, Daiquiri Myrtille ou London Mule';
+const VERRE=`verre de vin, pinte de blonde, cocktail (${COCKTAILS}), mocktail ou soft`;
+const FORMULES=[
+ {id:'apero',nom:'On trinque',prix:15,txt:'Un apéro à partager, pour grignoter ensemble.',p:.4,a:.5,b:1},
+ {id:'comp',nom:'On festoie',prix:30,txt:'La même table, avec plus à boire.',p:.4,a:.5,b:3,shot:1},
+ {id:'libre',nom:'Je compose mon devis',prix:0,txt:'Vous choisissez tout, au prix de la carte.'},
+ {id:'duo',nom:'Entrée + plat ou plat + dessert',prix:21,txt:'Servi à table.',menu:['Entrées','Plats','Desserts'],mix:true},
+ {id:'epd',nom:'Entrée, plat et dessert',prix:26,txt:'Servi à table.',menu:['Entrées','Plats','Desserts']}];
+const MENU={
+ 'Entrées':[['Poireaux vinaigrette','Crème de moutarde, noisettes torréfiées (végétarien)'],['Terrine Montalet','Terrine de la maison Montalet, cornichons'],['Œuf mayonnaise','Échalotes croustillantes (végétarien)']],
+ 'Plats':[['Saucisse aligot','Saucisse de la maison Montalet, aligot, jus'],['Pavé de saumon','Riz, légumes rôtis, sauce pesto'],['Lasagne végétarienne','Courgettes, aubergines, poivrons']],
+ 'Desserts':[['Tiramisu',''],['Fondant au chocolat','Glace vanille'],['Crème brûlée','']]};
+const UN={'Entrées':'entrée','Plats':'plat','Desserts':'dessert'};
+const OPTIONS=[
+ {id:'deco',nom:'Tables décorées',prix:100,txt:'Nous préparons vos tables avant votre arrivée : nappes, bouquets de fleurs, petits vases et bougies.'},
+ {id:'punch',nom:'Punch maison, 5 litres',prix:250,txt:'Une grande vasque à partager, environ 40 verres.'}];
+const PALIERS=[];
+const CARTE=[
+ ['Vins',[['Vin rouge, Buenos Aires Malbec',25,'Argentine. Fruité, léger, souple. Bouteille de 75 cl'],['Vin blanc, Buenos Aires Malbec',26,'Mendoza, Argentine. Fruité, floral, léger. Bouteille de 75 cl'],['Vin rosé, Racinu',29,'Corse, île de Beauté. Frais, fruité, équilibré. Bouteille de 75 cl']]],
+ ['Pizzas découpées à partager',[['Margherita',10,'Sauce tomate, mozzarella, basilic (végétarien)'],['Reine',13,'Sauce tomate, mozzarella, jambon blanc, champignons de Paris'],['4 fromages',13,'Crème fraîche, mozzarella, chèvre, gorgonzola, grana padano (végétarien)'],['Piquante',13,'Sauce tomate, mozzarella, spianata piquante'],['Chèvre miel',13,'Crème fraîche, mozzarella, chèvre, miel, noix (végétarien)'],['Végétarienne',13,'Sauce tomate, mozzarella, champignons, aubergines, courgettes, poivrons, oignons'],['Orientale',13,'Sauce tomate, mozzarella, merguez, poivrons, œuf'],['Truffe',15,'Crème de truffe, mozzarella, champignons, roquette, grana padano (végétarien)']]],
+ ['Assiettes et planches',[['Planche charcuterie et fromage',22,'Jambon de Parme 18 mois, terrine Montalet, Brillat-Savarin truffé et cornichons, pour 4 personnes environ'],['Camembert rôti',13,"Camembert d'Isigny, miel et thym"],['Jambon de Parme 18 mois',9,'Servi avec des cornichons'],['Burrata, tomates séchées',9,'Purée de tomates séchées et ail confit, roquette (végétarien)'],['Brillat-Savarin truffé',8,'Fromage crémeux à la truffe'],['Terrine Montalet',7,'Terrine de la maison Montalet, cornichons'],['Croquettes (x3)',6,'Croustillantes, champignons et parmesan (végétarien)'],['Frites',5,'Un bol à partager']]],
+ ['Desserts',[['Dessert au choix',7,'Tiramisu, crème brûlée, fondant au chocolat ou pavlova citron et agrumes']]]];
+const BASE={'Reine':3,'4 fromages':2,'Végétarienne':3,'Croquettes (x3)':3,'Jambon de Parme 18 mois':3,'Terrine Montalet':2,'Burrata, tomates séchées':1,'Brillat-Savarin truffé':1};
+const WA='33652466874',MAIL='lescomplicesparis@gmail.com';
+const $=i=>document.getElementById(i),CH=['prenom','tel','mail','date','heure','occ','msg'];
+const PRIX={};CARTE.forEach(c=>c[1].forEach(([n,p])=>PRIX[n]=p));
+let S={b:'non',t:1,e:300,n:20,f:'apero',q:{},o:{},r:{}},ouvert={1:1,2:1};
+const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})+' €';
+const s=(n,m)=>n+' '+m+(n>1?'s':''),up=x=>Math.ceil(x-1e-9);
+const NEUF=()=>({q:{},b:'non',t:1,e:300,o:{}});
+const genre=f=>f==='libre'?'libre':FORMULES.find(x=>x.id===f).menu?'assis':'fete';
+const choisir=f=>{const a=genre(S.f),b=genre(f);if(a!==b){S.p=S.p||{};S.p[a]={q:S.q,b:S.b,t:S.t,e:S.e,o:S.o,f:S.f};Object.assign(S,NEUF(),S.p[b])}S.f=f};
+const F=()=>FORMULES.find(f=>f.id===S.f);
+const court=n=>n;
+const cats=()=>CARTE.filter((c,i)=>i&&(!F().menu||i===2));
+const pris=e=>MENU[e].reduce((a,[n])=>a+(S.r[n]||0),0);
+const libre=e=>S.n-(F().mix&&e!=='Plats'?pris('Entrées')+pris('Desserts'):pris(e));
+const reste=()=>(F().menu||[]).filter(e=>!F().mix||e!=='Desserts').map(e=>[e,libre(e)]).filter(x=>x[1]);
+const mot=(k,e)=>F().mix&&e!=='Plats'?k+(k>1?' entrées ou desserts':' entrée ou dessert'):s(k,UN[e]);
+const dit=([e,k])=>k>0?`${mot(k,e)} à choisir`:`${mot(-k,e)} en trop`;
+function calc(){
+ const f=F(),L=[];
+ if(f.prix)L.push([f.nom+' × '+S.n,f.prix*S.n]);
+ [...cats(),CARTE[0]].forEach(c=>c[1].forEach(([n])=>{if(S.q[n])L.push([court(n)+' × '+S.q[n],Math.round(PRIX[n]*S.q[n]*100)/100])}));
+ const t=Math.round(L.reduce((a,l)=>a+l[1],0)*100)/100;
+ let g=0;PALIERS.forEach(([m,k])=>{if(t>=m)g=k});
+ if(F().menu){if(S.v)L.push(['1 boisson par personne × '+S.n,TICKET*S.n])}
+ else if(S.b==='tickets')L.push([s(S.t,'ticket')+' boisson par personne'+(f.b?', en plus':'')+' × '+S.n,TICKET*S.t*S.n]);
+ else if(S.b==='forfait')L.push(['Forfait boissons'+(f.b?', en plus':''),S.e]);
+ OPTIONS.forEach(o=>{if(S.o[o.id])L.push([o.nom,o.prix])});
+ const repas=t,tt=Math.round(L.reduce((a,l)=>a+l[1],0)*100)/100;
+ return{L,t:tt,repas,g,next:PALIERS.find(p=>t<p[0])};
+}
+const detail=f=>f.menu?[...(f.mix?['Par personne : 1 plat, avec 1 entrée ou 1 dessert','Chacun choisit : vous pouvez mélanger les deux dans le groupe']:['Par personne : 1 entrée, 1 plat, 1 dessert']),'3 choix à chaque étape, choisis à l’avance','La salle réservée à votre groupe, votre musique et le vidéoprojecteur']:f.prix?[`${s(up(S.n*f.p),'pizza')} maison découpées, à partager`,`${s(up(S.n*f.a),'assiette')} à partager : jambon de Parme, terrine, croquettes, burrata, Brillat-Savarin truffé`,`${s(f.b,'boisson')} par personne : ${VERRE}`,...(f.shot?[s(f.shot,'shot')+' par personne','1 dessert offert à la personne fêtée']:[]),'La salle réservée à votre groupe, votre musique et le vidéoprojecteur']:['Pizzas, planches, assiettes, desserts et boissons, à la quantité que vous voulez','La salle réservée à votre groupe, votre musique et le vidéoprojecteur'];
+const contenu=f=>f.menu?f.menu.filter(e=>!f.mix||e==='Plats'||pris(e)).map(e=>e+' : '+(MENU[e].filter(([n])=>S.r[n]).map(([n])=>S.r[n]+' '+n).join(', ')||'à choisir')).join('\n   '):`${s(up(S.n*f.p),'pizza')} et ${s(up(S.n*f.a),'assiette')} à partager, ${s(S.n*f.b,'boisson')}${f.shot?`, ${s(S.n*f.shot,'shot')}, 1 dessert offert`:''}`;
+function texte(){
+ const c=calc(),f=F(),v=i=>$(i).value.trim(),d=v('date');
+ return ['Bonjour, voici ma demande de devis pour un groupe aux Complices.','',
+ 'Prénom : '+v('prenom'),v('tel')&&'Téléphone : '+v('tel'),v('mail')&&'Mail : '+v('mail'),
+ 'Date : '+(d?d.split('-').reverse().join('/'):'à définir')+(v('heure')?' à '+v('heure').replace(':',' h '):''),
+ 'Occasion : '+v('occ'),'Nombre de personnes : environ '+S.n,'',...c.L.map((l,i)=>'- '+l[0]+' : '+eur(l[1])+(f.prix&&!i?'\n  ('+contenu(f)+')':'')),
+ c.g&&'- '+(c.g>1?c.g+' pizzas offertes':'1 pizza offerte'),
+ '','Total TTC : '+eur(c.t)+', soit '+eur(Math.round(c.t/S.n*100)/100)+' par personne',f.menu&&'Le menu peut être modifié jusqu\'à 5 jours avant la soirée.','Les commandes en plus sont payées au fur et à mesure sur place.',v('msg')&&'\nMessage : '+v('msg')].filter(x=>x||x==='').join('\n');
+}
+const ligne=([n,p,d])=>`<div class="it"><span><b>${n}</b>${d?`<small>${d}</small>`:''}</span><em>${eur(p)}</em><div class="q"><button class="rd" data-n="${n}" data-d="-1" aria-label="Retirer ${court(n)}"${S.q[n]?'':' disabled'}>−</button><b>${S.q[n]||0}</b><button class="rd" data-n="${n}" data-d="1" aria-label="Ajouter ${court(n)}">+</button></div></div>`;
+function draw(){
+ const f=F(),c=calc();
+ $('n').value=S.n;$('nout').textContent=S.n;$('moins').disabled=S.n<=10;$('plus').disabled=S.n>=50;
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='assis')===!!f.menu));
+ $('fo').innerHTML=FORMULES.filter(x=>!x.menu===!f.menu).map(x=>`<button data-f="${x.id}" aria-pressed="${x.id===S.f}"><b>${x.nom}</b><strong>${x.prix?x.prix+' €':'À la carte'}</strong><span>${x.prix?'par personne. ':''}${x.txt}</span>${detail(x).map(l=>`<span class="pt">${l}</span>`).join('')}</button>`).join('');
+ $('tip').innerHTML=`<b>${f.menu?'Les boissons ne sont pas comprises dans le menu.':f.prix?`Compris : ${s(f.b,'boisson')}${f.shot?` et ${s(f.shot,'shot')}`:''} par personne.`:'Compris : ce que vous mettez dans le panier.'}</b> Tout ce qui est commandé en plus pendant la soirée est payé au fur et à mesure, au moment de la commande. Vous n'avez donc pas de note surprise à la fin.`+(f.menu||f.prix?'':`<br><br>Pour ${S.n} personnes, comptez environ ${s(up(S.n*.4),'pizza')}, ${s(up(S.n*.5),'assiette')} et 1 à 2 boissons chacun.<button id="base">Remplir mon panier avec cette base</button>`);
+ $('op').innerHTML=OPTIONS.map(o=>`<button data-o="${o.id}" aria-pressed="${!!S.o[o.id]}"><b>${o.nom}</b><strong>+ ${o.prix} €</strong><span>${o.txt}</span><span class="ch">${S.o[o.id]?'Ajouté, toucher pour retirer':'Toucher pour ajouter'}</span></button>`).join('');
+ $('bi').textContent=f.b?`Votre formule comprend déjà ${s(f.b,'boisson')} par personne, en tickets à distribuer, valables toute la soirée. Vous en voulez plus ?`:'';
+ $('bi').hidden=!f.b;$('bn').textContent=f.b?'Rien de plus':'Chacun paie';$('bs').textContent=f.b?'Ensuite, chacun paie ses boissons':'Chaque invité règle ses boissons au bar';
+ document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===S.b));
+ $('bo').hidden=!!f.menu;$('bd').hidden=!f.menu&&S.b==='non';
+ $('bd').innerHTML=f.menu?`<button id="verre" aria-pressed="${!!S.v}">${S.v?'Retirer la boisson par personne':'+ 1 boisson par personne, '+eur(TICKET)}</button>Au choix : ${VERRE}.`:S.b==='tickets'?`Nous vous donnons les tickets, vous les distribuez. 1 ticket = 1 boisson au choix : ${VERRE}. Vos tickets sont valables toute la soirée.<div class="pas"><button class="rd" data-p="-1" aria-label="Un ticket de moins"${S.t<=1?' disabled':''}>−</button><b>${S.t}</b><button class="rd" data-p="1" aria-label="Un ticket de plus"${S.t>=3?' disabled':''}>+</button><span>${S.t>1?'tickets':'ticket'} par personne, soit ${eur(S.t*TICKET)}</span></div>`:`Vos invités commandent au bar, au prix de la carte, jusqu'au montant choisi. Ensuite, vous en rajoutez ou chacun paie.<div class="pas"><button class="rd" data-p="-50" aria-label="50 € de moins"${S.e<=100?' disabled':''}>−</button><b>${eur(S.e)}</b><button class="rd" data-p="50" aria-label="50 € de plus"${S.e>=2000?' disabled':''}>+</button><span>soit ${eur(Math.round(S.e/S.n*100)/100)} par personne</span></div>`;
+ $('vins').innerHTML=CARTE[0][1].map(ligne).join('');
+ $('menu').hidden=!f.menu;$('mi').textContent=f.mix?'Chaque personne a un plat, avec une entrée ou un dessert.':'';
+ if(f.menu)$('me').innerHTML=f.menu.map(e=>{const k=libre(e);return `<div class="et"><h3>${e} <i class="${k?'':'ok'}">${k?dit([e,k]):'complet'}</i></h3>${MENU[e].map(([n,d])=>`<div class="it"><span><b>${n}</b>${d?`<small>${d}</small>`:''}</span><div class="q"><button class="rd" data-r="${n}" data-d="-1" aria-label="Retirer ${n}"${S.r[n]?'':' disabled'}>−</button><b>${S.r[n]||0}</b><button class="rd" data-r="${n}" data-d="1" aria-label="Ajouter ${n}"${k>0?'':' disabled'}>+</button></div></div>`).join('')}</div>`}).join('');
+ $('ht').textContent=f.menu?'Ajoutez un apéritif à partager':f.prix?'Ajoutez ce qui vous fait envie':'Remplissez votre panier';
+ $('cat').innerHTML=cats().map(([t,I])=>{const i=CARTE.findIndex(c=>c[0]===t),k=I.reduce((a,[n])=>a+(S.q[n]||0),0);return `<details data-i="${i}"${ouvert[i]?' open':''}><summary>${t}${k?` <i>(${k})</i>`:''}</summary>${I.map(ligne).join('')}</details>`}).join('');
+ $('li').innerHTML=(c.L.map(l=>`<li><span>${l[0]}</span><span>${eur(l[1])}</span></li>`).join('')||'<li><span>Votre panier est vide</span></li>')+(c.g?`<li><span>${c.g>1?c.g+' pizzas offertes':'1 pizza offerte'}</span><span>0 €</span></li>`:'');
+ $('cadeaux').hidden=!PALIERS.length;
+ if(PALIERS.length){$('cad').innerHTML=c.next?`Plus que <b>${eur(Math.round((c.next[0]-c.repas)*100)/100)}</b> pour avoir <b>${s(c.next[1],'pizza')} offerte${c.next[1]>1?'s':''}</b>.`:`Bravo, <b>${c.g} pizzas offertes</b>, le maximum.`;
+ $('jauge').style.width=Math.min(100,c.repas/PALIERS.at(-1)[0]*100)+'%';
+ $('steps').innerHTML=PALIERS.map(([m,k])=>`<span><b>${eur(m)}</b>${s(k,'pizza')}</span>`).join('')}
+ $('tot').textContent=$('dt').textContent=eur(c.t);
+ $('pp').textContent=$('dp').textContent='soit '+eur(Math.round(c.t/S.n*100)/100)+' par personne';
+ liens();
+}
+function manque(){const m=[];if(!calc().t)m.push('votre panier');reste().forEach(x=>m.push(dit(x)));if(!$('prenom').value.trim())m.push('votre prénom');if($('tel').value.replace(/\D/g,'').length<9)m.push('un téléphone valable');if(!/^\S+@\S+\.\S{2,}$/.test($('mail').value.trim()))m.push('un mail valable');if(!$('date').value)m.push('la date');return m}
+function liens(){const ok=!manque().length,t=encodeURIComponent(texte());
+ $('wa').href=ok?`https://wa.me/${WA}?text=${t}`:'#infos';$('ml').href=ok?`mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis, groupe de '+S.n)}&body=${t}`:'#infos';if(ok)$('err').textContent=$('err2').textContent=''}
+function garde(){self.claude?.hot?.snapshot(()=>({S,c:Object.fromEntries(CH.map(i=>[i,$(i).value]))}))}
+const maj=()=>{draw();garde()};
+const nb=v=>{S.n=Math.max(10,Math.min(50,+v));maj()};
+$('n').addEventListener('input',e=>nb(e.target.value));$('moins').onclick=()=>nb(S.n-1);$('plus').onclick=()=>nb(S.n+1);
+$('fo').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){choisir(b.dataset.f);maj();$('fo').querySelector('[aria-pressed=true]').focus({preventScroll:true})}});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const a=b.dataset.m==='assis';if(a!==!!F().menu){choisir(a?S.p?.assis?.f||'epd':'apero');maj()}});
+$('me').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){const n=b.dataset.r;S.r[n]=Math.max(0,(S.r[n]||0)+ +b.dataset.d);$('err3').textContent='';maj();([...$('me').querySelectorAll('[data-r]')].find(x=>x.dataset.r===n&&x.dataset.d===b.dataset.d&&!x.disabled)||$('egal')).focus({preventScroll:true})}});
+$('egal').onclick=()=>{F().menu.forEach(e=>{const k=!F().mix||e==='Plats'?S.n:e==='Entrées'?Math.ceil(S.n/2):Math.floor(S.n/2);MENU[e].forEach(([n],i)=>S.r[n]=Math.floor(k/3)+(i<k%3?1:0))});$('err3').textContent='';maj()};
+$('bo').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){S.b=b.dataset.b;maj()}});
+$('bd').addEventListener('click',e=>{if(e.target.id==='verre'){S.v=!S.v;maj();$('verre').focus({preventScroll:true});return}const b=e.target.closest('[data-p]');if(b){const d=+b.dataset.p;if(S.b==='tickets')S.t=Math.max(1,Math.min(3,S.t+d));else S.e=Math.max(100,Math.min(2000,S.e+d));maj();([...$('bd').querySelectorAll('[data-p]')].find(x=>+x.dataset.p===d&&!x.disabled)||$('bd').querySelector('[data-p]:not([disabled])')).focus({preventScroll:true})}});
+$('op').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){const i=b.dataset.o;S.o[i]=!S.o[i];maj();$('op').querySelector(`[data-o=${i}]`).focus({preventScroll:true})}});
+$('tip').addEventListener('click',e=>{if(e.target.id==='base'){S.q={};for(const n in BASE)S.q[n]=Math.max(1,Math.round(BASE[n]*S.n/20));S.b='tickets';S.t=1;maj()}});
+for(const z of['cat','vins'])$(z).addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){const n=b.dataset.n,d=b.dataset.d;S.q[n]=Math.max(0,(S.q[n]||0)+ +d);maj();[...$(z).querySelectorAll('[data-n]')].find(x=>x.dataset.n===n&&x.dataset.d===(S.q[n]?d:'1')).focus({preventScroll:true})}});
+$('cat').addEventListener('toggle',e=>{ouvert[e.target.dataset.i]=e.target.open},true);
+CH.forEach(i=>$(i).addEventListener('input',()=>{liens();garde()}));
+for(const i of['wa','ml'])$(i).addEventListener('click',e=>{const m=manque();if(m.length){e.preventDefault();$('err').textContent=$('err2').textContent='À compléter : '+m.join(', ')+'.';$('err3').textContent=reste().length?$('err').textContent:'';if(calc().t)$(reste().length?'menu':'infos').scrollIntoView()}});
+$('zero').onclick=()=>{S={...NEUF(),n:S.n,f:S.f,r:{}};$('err').textContent=$('err3').textContent='';maj();$('zero').textContent='Devis remis à zéro';setTimeout(()=>$('zero').textContent='Recommencer mon devis',2500)};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(texte());$('cp').textContent='Devis copié'}catch{$('err').textContent='La copie est bloquée ici, utilisez WhatsApp ou le mail.'}setTimeout(()=>$('cp').textContent='Copier mon devis',2500)};
+const j=new Date();$('date').min=[j.getFullYear(),String(j.getMonth()+1).padStart(2,'0'),String(j.getDate()).padStart(2,'0')].join('-');
+const start=d=>{if(d?.S){S={o:{},r:{},...d.S};S.n=Math.min(50,S.n);if(!FORMULES.some(x=>x.id===S.f))S.f=S.f==='conv'?'apero':'duo';for(const q of[S.q,...Object.values(S.p||{}).map(x=>x.q)])for(const n in q)if(!(n in PRIX))delete q[n]}if(d?.c)CH.forEach(i=>{if(d.c[i]!=null)$(i).value=d.c[i]});draw()};
+self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data);
+}</script><script>(function(){
+var API='https://script.google.com/macros/s/AKfycbwaWIvnclyTnh6dP92Lu-H1gdxzHRHlHMkBo0AEX2VBcc4_jeJnpfdxvt7VE7b36RHG1g/exec',$=function(i){return document.getElementById(i)},deja={};
+function envoyer(canal){
+var v=function(i){return(($(i)||{}).value||'').trim()};
+if(!v('prenom')||!v('tel')||!v('date'))return;
+var h=$('wa').getAttribute('href')||'',k=h.indexOf('?text='),detail='';
+try{detail=k<0?'':decodeURIComponent(h.slice(k+6))}catch(e){}
+if(!detail)detail=[].map.call(document.querySelectorAll('#li li'),function(l){return[].map.call(l.children,function(s){return s.textContent.trim()}).join(' : ')}).join('\n');
+var d={prenom:v('prenom'),tel:v('tel'),mail:v('mail'),date:v('date'),heure:v('heure'),occasion:v('occ'),message:v('msg'),nb:($('nout')||{}).textContent,total:($('tot')||{}).textContent,detail:detail,canal:canal};
+var cle=JSON.stringify([d.tel,d.date,d.total,d.detail]);if(deja[cle])return;deja[cle]=1;
+var corps=JSON.stringify({nom:'demandeDevis',args:[d]});
+try{if(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([corps],{type:'text/plain'})))return}catch(e){}
+fetch(API,{method:'POST',body:corps,mode:'no-cors',keepalive:true}).catch(function(){});
+}
+$('wa').addEventListener('click',function(e){if(!e.defaultPrevented)envoyer('whatsapp')});
+$('ml').addEventListener('click',function(e){if(!e.defaultPrevented)envoyer('mail')});
+})();</script>
+</body></html>
