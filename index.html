@@ -214,6 +214,23 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
 .idee button,.carte .lien{min-height:40px;font-size:15px}
 @media(max-width:600px){nav{gap:4px;flex-wrap:wrap;overflow:visible;padding-bottom:8px}nav button{padding:8px 11px;font-size:14px;min-height:40px;border-radius:12px}h1{font-size:0}.logo{height:48px}h2{font-size:26px}.grille{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.livr{max-width:820px}
+.livr .etiquette{display:block;font-weight:700;margin:18px 0 8px}
+.livr textarea{width:100%;box-sizing:border-box;min-height:110px;font:inherit;font-size:18px;padding:12px;border:2px solid var(--ligne);border-radius:14px;background:#fff}
+.livr .autre input{background:#fff}
+.livr .photos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.livr .photos figure{position:relative;margin:0}
+.livr .photos img{width:110px;height:110px;object-fit:cover;border-radius:12px;border:2px solid var(--ligne);display:block}
+.livr .photos figure button{position:absolute;top:-8px;right:-8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--rouge);color:#fff;font-weight:700}
+.livr .photo-btn{min-height:60px;border-radius:14px;border:2px dashed var(--orange);background:var(--carte);color:var(--orangefonce);font-weight:700;font-size:18px;padding:0 20px}
+.livr .etat button[data-e=probleme][aria-pressed=true]{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.livr .envoyer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.livr .envoyer button{min-height:60px;border-radius:14px;border:0;background:var(--orange);color:var(--fond);font-weight:700;font-size:19px;padding:0 28px}
+.livr .envoyer button:disabled{opacity:.45;cursor:default}
+.livr .err{color:var(--rouge);font-weight:700;margin:10px 0 0;min-height:1em}
+.livr .merci{background:var(--carte);border:2px solid var(--orange);border-radius:16px;padding:16px;margin-top:12px;font-size:18px}
+.demandes li.pb{border-left-color:var(--rouge)}
+.demandes .vignettes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -223,6 +240,7 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
     <button type="button" data-onglet="menage" aria-current="page">Ménage</button>
     <button type="button" data-onglet="groupes">Réservations</button>
     <button type="button" data-onglet="manque">Il manque</button>
+    <button type="button" data-onglet="livraisons">Livraisons</button>
     <button type="button" data-onglet="commentaires">Boîte à idées</button>
     <button type="button" data-onglet="devis" id="o-devis" hidden>Devis</button>
     <button type="button" data-onglet="recap" id="o-recap" hidden>Récap</button>
@@ -284,6 +302,41 @@ textarea:focus,.autre input:focus{outline:3px solid var(--orange);outline-offset
       <ul class="articles" id="m-liste"></ul>
       <h3 style="margin-top:26px"><b>Réglé</b>ces derniers jours</h3>
       <ul class="articles regles" id="m-regles"></ul>
+    </div>
+  </div>
+
+  <div id="onglet-livraisons" hidden>
+    <div class="livr">
+      <h2>Livraison reçue</h2>
+      <p class="note">Une livraison arrive ? Prends le bon en photo, vérifie la marchandise et dis si tout est bon. S'il y a un problème, Hugo est prévenu tout de suite.</p>
+      <form id="f-livr">
+        <span class="etiquette" id="l-four">1. Le fournisseur</span>
+        <div class="choix" id="lv-four" role="group" aria-labelledby="l-four"></div>
+        <div class="autre"><input id="lv-four-autre" placeholder="Autre fournisseur" maxlength="60" autocomplete="off" aria-label="Autre fournisseur"></div>
+        <span class="etiquette">2. Le bon de livraison en photo</span>
+        <div class="photos" id="lv-photos"></div>
+        <input type="file" id="lv-fichier" accept="image/*" capture="environment" hidden>
+        <span class="etiquette" id="l-etat">3. La marchandise</span>
+        <div class="choix etat" id="lv-etat" role="group" aria-labelledby="l-etat">
+          <button type="button" data-e="ok" aria-pressed="false">✓ Tout est bon</button>
+          <button type="button" data-e="probleme" aria-pressed="false">⚠ Il y a un problème</button>
+        </div>
+        <label class="etiquette" for="lv-com" id="l-com">4. Ton commentaire (facultatif)</label>
+        <textarea id="lv-com" maxlength="1500" placeholder="Ex. : 2 bouteilles cassées, il manque le carton de citrons, prix différent…"></textarea>
+        <span class="etiquette">5. Qui a vérifié ?</span>
+        <div class="choix" id="lv-qui"></div>
+        <div class="autre"><input id="lv-qui-autre" placeholder="Autre prénom" maxlength="30" autocomplete="off" aria-label="Autre prénom"></div>
+        <div class="envoyer"><span class="vide" id="lv-manque"></span><button type="submit" id="lv-envoi" disabled>Envoyer</button></div>
+        <p class="err" id="lv-err" role="status"></p>
+      </form>
+      <div class="merci" id="lv-merci" hidden>
+        <p id="lv-merci-txt"></p>
+        <div class="actions" style="justify-content:flex-start"><button type="button" class="doux" id="lv-encore">Nouvelle livraison</button></div>
+      </div>
+      <div id="lv-gerant" hidden>
+        <h3 style="margin-top:30px"><b>Dernières livraisons</b>visible seulement avec le code gérant</h3>
+        <ul class="demandes" id="lv-liste"><li class="vide">Chargement…</li></ul>
+      </div>
     </div>
   </div>
 
@@ -646,6 +699,7 @@ function onglet(nom) {
   document.querySelectorAll('#onglets button[aria-current]').forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('main > [id^="onglet-"]').forEach(d => d.hidden = d.id !== 'onglet-' + nom);
   if (nom === 'commentaires') dessinerCom();
+  if (nom === 'livraisons') ouvrirLivraisons();
   if (nom === 'manque') { dessinerManque(); chargerManque(); }
   if (nom === 'groupes') chargerGroupes();
   if (nom === 'recap') { finRecap = null; chargerRecap(); }
@@ -770,6 +824,116 @@ $('f-com').addEventListener('submit', async e => {
   $('com-envoi').textContent = 'Envoyer';
 });
 $('com-encore').addEventListener('click', () => { $('com-merci').hidden = true; $('f-com').hidden = false; $('com-texte').focus(); });
+
+/* ---------- Livraisons ---------- */
+const MAX_PHOTOS = 4;
+const lv = { four: '', etat: '', qui: '', photos: [] };
+let fournisseurs = null, livraisons = [];
+const fourLv = () => $('lv-four-autre').value.trim() || lv.four;
+const quiLv = () => $('lv-qui-autre').value.trim() || lv.qui;
+function manqueLv() {
+  if (!fourLv()) return 'Choisis le fournisseur';
+  if (!lv.photos.length) return 'Prends le bon en photo';
+  if (!lv.etat) return 'Dis si tout est bon';
+  if (lv.etat === 'probleme' && !$('lv-com').value.trim()) return 'Explique le problème';
+  if (!quiLv()) return 'Choisis ton prénom';
+  return '';
+}
+function dessinerLv() {
+  $('lv-four').innerHTML = (fournisseurs || []).map(f => `<button type="button" data-f="${esc(f)}" aria-pressed="${f === lv.four && !$('lv-four-autre').value.trim()}">${esc(f)}</button>`).join('')
+    || '<span class="vide">Chargement…</span>';
+  $('lv-photos').innerHTML = lv.photos.map((p, i) => `<figure><img src="${p}" alt="Photo ${i + 1} du bon"><button type="button" data-x="${i}" aria-label="Retirer la photo ${i + 1}">✕</button></figure>`).join('')
+    + (lv.photos.length < MAX_PHOTOS ? `<button type="button" class="photo-btn" id="lv-prendre">📷 ${lv.photos.length ? 'Une autre page' : 'Prendre en photo'}</button>` : '');
+  $('lv-etat').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.e === lv.etat)));
+  $('l-com').textContent = lv.etat === 'probleme' ? '4. Ce qui ne va pas (obligatoire)' : '4. Ton commentaire (facultatif)';
+  $('lv-qui').innerHTML = (jour?.equipe || []).map(p => `<button type="button" data-p="${esc(p)}" aria-pressed="${p === lv.qui && !$('lv-qui-autre').value.trim()}">${esc(p)}</button>`).join('');
+  verifierLv();
+}
+function verifierLv() {
+  const m = manqueLv();
+  $('lv-envoi').disabled = !!m;
+  $('lv-manque').textContent = m;
+}
+// La photo est réduite sur l'appareil (1600 px au plus, JPEG) : envoi rapide, prix encore lisibles.
+function reduirePhoto(fichier) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(fichier), img = new Image();
+    img.onload = () => {
+      const r = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('Photo illisible')); };
+    img.src = url;
+  });
+}
+async function ouvrirLivraisons() {
+  $('lv-merci').hidden = true; $('f-livr').hidden = false;
+  dessinerLv();
+  $('lv-gerant').hidden = niveau !== 'gerant';
+  if (!fournisseurs) {
+    try { fournisseurs = await appel('listeFournisseurs'); dessinerLv(); }
+    catch (e) { console.error(e); $('lv-four').innerHTML = '<span class="vide">Liste indisponible : écris le nom ci-dessous.</span>'; }
+  }
+  if (niveau === 'gerant') chargerLivraisons();
+}
+async function chargerLivraisons() {
+  try { livraisons = await appel('listeLivraisons'); dessinerLivraisons(); }
+  catch (e) { console.error(e); $('lv-liste').innerHTML = '<li class="vide">Impossible de charger les livraisons.</li>'; }
+}
+function dessinerLivraisons() {
+  $('lv-liste').innerHTML = livraisons.map(l => `<li class="${l.probleme ? 'pb' : 'fait'}">
+    <div class="qui">${esc(l.fournisseur)} ${l.probleme ? '· ⚠ problème' : '· ✓ tout est bon'}</div>
+    <div class="info">${esc(quandCourt(l.le))} · vérifié par ${esc(l.prenom)}${l.alerte ? ' · alerte ' + esc(l.alerte) : ''}</div>
+    ${l.commentaire ? `<pre>${esc(l.commentaire)}</pre>` : ''}
+    <div class="acts">${l.photos.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Photo ${l.photos.length > 1 ? i + 1 : 'du bon'}</a>`).join('')}</div></li>`).join('')
+    || '<li class="vide">Aucune livraison pour l\'instant.</li>';
+}
+function viderLv() {
+  lv.four = ''; lv.etat = ''; lv.qui = ''; lv.photos = [];
+  $('lv-four-autre').value = ''; $('lv-qui-autre').value = ''; $('lv-com').value = ''; $('lv-err').textContent = '';
+  dessinerLv();
+}
+$('lv-four').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { lv.four = b.dataset.f; $('lv-four-autre').value = ''; dessinerLv(); } });
+$('lv-four-autre').addEventListener('input', () => { lv.four = ''; $('lv-four').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); verifierLv(); });
+$('lv-qui').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) { lv.qui = b.dataset.p; $('lv-qui-autre').value = ''; dessinerLv(); } });
+$('lv-qui-autre').addEventListener('input', () => { lv.qui = ''; $('lv-qui').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); verifierLv(); });
+$('lv-etat').addEventListener('click', e => { const b = e.target.closest('button[data-e]'); if (b) { lv.etat = b.dataset.e; dessinerLv(); } });
+$('lv-com').addEventListener('input', verifierLv);
+$('lv-photos').addEventListener('click', e => {
+  const x = e.target.closest('button[data-x]');
+  if (x) { lv.photos.splice(Number(x.dataset.x), 1); dessinerLv(); return; }
+  if (e.target.closest('#lv-prendre')) $('lv-fichier').click();
+});
+$('lv-fichier').addEventListener('change', async () => {
+  const f = $('lv-fichier').files[0]; $('lv-fichier').value = '';
+  if (!f) return;
+  try { lv.photos.push(await reduirePhoto(f)); dessinerLv(); }
+  catch (e) { $('lv-err').textContent = 'La photo n\'a pas marché, réessaie.'; }
+});
+$('f-livr').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (manqueLv()) return;
+  $('lv-envoi').disabled = true; $('lv-envoi').textContent = 'Envoi…'; $('lv-err').textContent = '';
+  try {
+    const r = await appel('deposerLivraison', { fournisseur: fourLv(), etat: lv.etat, commentaire: $('lv-com').value, prenom: quiLv(), photos: lv.photos });
+    $('lv-merci-txt').textContent = r.etat === 'problème'
+      ? (r.alerte === 'envoyée' ? '✓ Enregistré. Hugo a reçu le problème par mail, avec la photo.' : '✓ Enregistré, mais le mail à Hugo n\'est pas parti : préviens-le.')
+      : '✓ Enregistré, merci !';
+    viderLv();
+    $('f-livr').hidden = true; $('lv-merci').hidden = false;
+    if (niveau === 'gerant') chargerLivraisons();
+  } catch (err) {
+    console.error(err);
+    $('lv-err').textContent = '✗ Pas enregistré (' + (err?.message || 'vérifie internet') + '). Réessaie.';
+    verifierLv();
+  }
+  $('lv-envoi').textContent = 'Envoyer';
+});
+$('lv-encore').addEventListener('click', () => { $('lv-merci').hidden = true; $('f-livr').hidden = false; window.scrollTo(0, 0); });
 
 /* ---------- Récap de la semaine (code gérant) ---------- */
 let recap = null, finRecap = null;
