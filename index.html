@@ -161,6 +161,10 @@ dialog p{margin:0 0 16px;color:var(--gris)}
 .articles li button{flex:none;min-height:52px;border-radius:14px;border:2px solid var(--bleu2);background:#fff;color:var(--bleu);font-weight:700;padding:0 16px}
 .articles.regles li{border-left-color:var(--bleu2);opacity:.8}
 .articles.regles li .a{font-size:17px;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+.envoi-liste{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.envoi-liste button{min-height:56px;border-radius:14px;border:0;background:var(--orange);color:var(--fond);font-weight:700;font-size:18px;padding:0 24px}
+.envoi-liste button:disabled{opacity:.45;cursor:default}
+.envoi-liste span{font-size:15px;color:var(--gris)}
 .articles.regles li button{border-color:var(--ligne);color:var(--gris);min-height:44px}
 /* Commentaires */
 .com{max-width:820px}
@@ -308,6 +312,10 @@ nav button[aria-current=page] .badge{background:var(--fond);color:var(--orangefo
       <div class="dequi" id="m-qui"></div>
       <h3><b id="m-nb">0</b>à commander ou racheter</h3>
       <ul class="articles" id="m-liste"></ul>
+      <div class="envoi-liste" id="m-envoi" hidden>
+        <button type="button" id="m-envoyer">📲 Envoyer la liste</button>
+        <span id="m-etat"></span>
+      </div>
       <h3 style="margin-top:26px"><b>Réglé</b>ces derniers jours</h3>
       <ul class="articles regles" id="m-regles"></ul>
     </div>
@@ -783,6 +791,11 @@ function dessinerManque() {
   $('m-liste').innerHTML = manque.aFaire.map(o => `<li data-l="${o.ligne}" data-a="${esc(o.article)}">
     <span class="a">${esc(o.article)}<small>${esc([o.prenom, quandCourt(o.quand)].filter(Boolean).join(' · '))}</small></span>
     <button type="button" data-r="1">✓ C'est réglé</button></li>`).join('') || '<li class="vide">Rien ne manque pour l\'instant</li>';
+  $('m-envoi').hidden = !manque.aFaire.length;
+  const ev = manque.envoi;
+  $('m-etat').textContent = !ev ? 'La liste part sur WhatsApp, au prochain passage de Bruno.'
+    : !ev.envoye ? 'Demandé ' + quandCourt(ev.demande) + (ev.prenom ? ' par ' + ev.prenom : '') + ' : Bruno l\'envoie à son prochain passage.'
+    : 'Dernière liste envoyée ' + quandCourt(ev.envoye) + '.';
   $('m-regles').innerHTML = manque.regles.map(o => `<li data-l="${o.ligne}" data-a="${esc(o.article)}">
     <span class="a">${esc(o.article)}<small>réglé ${esc(quandCourt(o.regle))}</small></span>
     <button type="button" data-r="0">Remettre</button></li>`).join('') || '<li class="vide">Rien pour l\'instant</li>';
@@ -803,6 +816,15 @@ $('f-manque').addEventListener('submit', async e => {
     dessinerManque();
     message(manque.deja ? 'Déjà dans la liste' : 'Ajouté, merci !');
   } catch (err) { erreur(err); $('m-ajout').disabled = false; }
+});
+$('m-envoyer').addEventListener('click', async () => {
+  const b = $('m-envoyer'); b.disabled = true;
+  try {
+    manque = await appel('demanderEnvoiListe', mQui);
+    dessinerManque();
+    message('C\'est noté : la liste part au prochain passage de Bruno');
+  } catch (err) { erreur(err); }
+  b.disabled = false;
 });
 [$('m-liste'), $('m-regles')].forEach(ul => ul.addEventListener('click', async e => {
   const b = e.target.closest('button[data-r]'); if (!b) return;
